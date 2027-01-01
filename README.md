@@ -15,7 +15,7 @@ npm install @corey.burrows/statechart
 ```typescript
 import Statechart from '@corey.burrows/statechart';
 
-type Ctx {}
+type Ctx = {};
 type Evt = {type: 'toggle'};
 
 const toggle = new Statechart<Ctx, Evt>({}, s => {

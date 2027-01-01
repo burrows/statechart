@@ -5,7 +5,27 @@
   "main": "build/umd/index.js",
   "module": "build/es/index.js",
   "types": "build/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./index.d.mts",
+        "module": "./build/es/index.js",
+        "node": "./index.mjs",
+        "default": "./build/es/index.js"
+      },
+      "types": "./build/types/index.d.ts",
+      "default": "./build/umd/index.js"
+    },
+    "./build/umd": "./build/umd/index.js",
+    "./build/es": "./build/es/index.js",
+    "./build/*.js": "./build/*.js",
+    "./build/*.d.ts": "./build/*.d.ts",
+    "./build/*": "./build/*.js",
+    "./*": "./*"
+  },
   "files": [
+    "index.mjs",
+    "index.d.mts",
     "build/types/Machine.d.ts",
     "build/types/Node.d.ts",
     "build/types/State.d.ts",
@@ -49,6 +69,7 @@
   },
   "scripts": {
     "test": "npx jest",
+    "test:esm": "npm run build && node test/esm.mjs",
     "build": "npx tsc && npx tsc -p ./tsconfig.umd.json",
     "clean": "rm -rf ./build",
     "docs": "rm -rf ./docs && npx typedoc --plugin typedoc-plugin-markdown --out docs --readme none --excludePrivate --excludeInternal src/index.ts",
